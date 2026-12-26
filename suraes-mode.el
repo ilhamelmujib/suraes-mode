@@ -5,7 +5,7 @@
 ;; Author: Muhamad Ilham <ilhamelmujib@users.noreply.github.com>
 ;; Assisted-by: Claude:claude-fable-5-2
 ;; URL: https://github.com/ilhamelmujib/suraes-mode
-;; Version: 0.1.0
+;; Version: 0.1.1
 ;; Package-Requires: ((emacs "27.1"))
 ;; Keywords: languages
 ;; SPDX-License-Identifier: Apache-2.0
@@ -79,6 +79,8 @@ Its name, looked up in the variable `exec-path', or its path."
             (start (1- (point))))
         (cond
          ((not (nth 3 state)))
+         ;; \{ is an escape
+         ((nth 5 (save-excursion (syntax-ppss start))))
          ((eq (char-before (nth 8 state)) ?r))
          ((eq (char-after) ?{) (forward-char))
          (t
@@ -108,7 +110,7 @@ Its name, looked up in the variable `exec-path', or its path."
     ("\\_<[A-Z][A-Z0-9_]+\\_>" . font-lock-constant-face)
     ("\\_<[A-Z][A-Za-z0-9_]*\\_>" . font-lock-type-face)
     ;; escapes and interpolation inside strings, over the string face
-    ("\\\\\\(?:[ntr0\\\\\"']\\|u{[[:xdigit:]]\\{1,6\\}}\\)"
+    ("\\\\\\(?:[ntr0\\\\\"'{}]\\|u{[[:xdigit:]]\\{1,6\\}}\\)"
      (0 (when (nth 3 (syntax-ppss)) 'font-lock-escape-face) t))
     (suraes--match-interpolation (0 'font-lock-variable-name-face t)))
   "Highlighting for `suraes-mode'.")
