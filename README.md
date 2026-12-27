@@ -1,6 +1,6 @@
-# suraes for Emacs
+# Suraes for Emacs
 
-`suraes-mode`, a major mode for [suraes](https://github.com/ilhamelmujib/suraes) source
+`suraes-mode`, a major mode for [Suraes](https://github.com/ilhamelmujib/suraes) source
 files, for Emacs 27.1 and later.
 
 - Highlighting, with interpolation and escapes inside strings, nested block comments,
@@ -41,5 +41,5 @@ emacs -Q --batch -L . -f batch-byte-compile suraes-mode.el
 
 This repository is a copy of
 [`editors/emacs`](https://github.com/ilhamelmujib/suraes/tree/main/editors/emacs) in the
-suraes repository, where changes are made. The token classes follow the grammar of the
+Suraes repository, where changes are made. The token classes follow the grammar of the
 VS Code extension there.

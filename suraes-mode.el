@@ -1,6 +1,6 @@
-;;; suraes-mode.el --- Major mode for the suraes language -*- lexical-binding: t; -*-
+;;; suraes-mode.el --- Major mode for the Suraes language -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2026 the suraes project
+;; Copyright (C) 2026 the Suraes project
 
 ;; Author: Muhamad Ilham <ilhamelmujib@users.noreply.github.com>
 ;; Assisted-by: Claude:claude-fable-5-2
@@ -23,7 +23,7 @@
 
 ;;; Commentary:
 
-;; A major mode for suraes source files (.sur): highlighting, indentation by brackets
+;; A major mode for Suraes source files (.sur): highlighting, indentation by brackets
 ;; as `suraes fmt' writes it, comments, Imenu, and commands to run, test and format the
 ;; file.  With Eglot (part of Emacs 29 and later), `M-x eglot' starts the language
 ;; server, `suraes lsp', for diagnostics, documentation, go to definition and
@@ -37,12 +37,12 @@
 (require 'rx)
 
 (defgroup suraes nil
-  "The suraes language."
+  "The Suraes language."
   :group 'languages
   :prefix "suraes-")
 
 (defcustom suraes-command "suraes"
-  "The suraes command.
+  "The Suraes command.
 Its name, looked up in the variable `exec-path', or its path."
   :type 'string)
 
@@ -203,8 +203,8 @@ Its name, looked up in the variable `exec-path', or its path."
   "The keys of `suraes-mode'.")
 
 ;;;###autoload
-(define-derived-mode suraes-mode prog-mode "suraes"
-  "Major mode for suraes source files."
+(define-derived-mode suraes-mode prog-mode "Suraes"
+  "Major mode for Suraes source files."
   :syntax-table suraes-mode-syntax-table
   (setq-local comment-start "// ")
   (setq-local comment-end "")
