@@ -5,7 +5,7 @@
 ;; Author: Muhamad Ilham <ilhamelmujib@users.noreply.github.com>
 ;; Assisted-by: Claude:claude-fable-5-2
 ;; URL: https://github.com/ilhamelmujib/suraes-mode
-;; Version: 0.1.1
+;; Version: 0.1.2
 ;; Package-Requires: ((emacs "27.1"))
 ;; Keywords: languages
 ;; SPDX-License-Identifier: Apache-2.0
@@ -104,6 +104,8 @@ Its name, looked up in the variable `exec-path', or its path."
     (,(concat "\\_<" (regexp-opt '("struct" "enum" "protocol" "trait" "class" "typealias" "type"))
               "\\s-+\\(" suraes--name "\\)")
      (1 font-lock-type-face))
+    ;; `fun f() fails -> T'
+    (")\\s-*\\(fails\\)\\_>" (1 font-lock-keyword-face))
     (,(regexp-opt suraes--keywords 'symbols) . font-lock-keyword-face)
     (,(regexp-opt suraes--constants 'symbols) . font-lock-constant-face)
     (,(regexp-opt suraes--primitives 'symbols) . font-lock-type-face)
